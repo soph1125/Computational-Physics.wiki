@@ -12,14 +12,11 @@ print(myratio)
 print(f"my ratio = {myratio:.2f}")
 ```
 ## Lists
-"""
+""" This list is a set of numbers, and the following code tells me a specific entry, and how many entries there are in the list """
 ```python
 fib = [1,2,3,5,8,13,21,34,55,84]
-""" Print the second entry in the list fib. """
 print("Second entry in the list:", fib[1])
-""" Print the 8th entry in the list fib. """
 print("Eighth entry in the list:", fib[7])
-""" How many entries are there in the fib list? """
 number_entries=len(fib)
 print(f"The number of entries in the list is", number_entries)
 ```
