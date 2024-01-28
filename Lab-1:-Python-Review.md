@@ -124,4 +124,4 @@ plt.ylabel('Position (m)')
 
 plt.tight_layout()
 
-plt.show()
+plt.show()![image](https://github.com/soph1125/Computational-Physics/assets/135039506/02f73a70-a34a-47b9-b0c1-c79240084be1)
