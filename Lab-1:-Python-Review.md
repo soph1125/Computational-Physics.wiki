@@ -21,7 +21,7 @@ number_entries=len(fib)
 print(f"The number of entries in the list is", number_entries)
 ```
 ##Loops
-""" We mainly use for and while loops; these examples will print out even numbers in a specific range, print out even numbers in a specific range, and then add a certain multiple of a number that is less than 100. 
+""" We mainly use for and while loops; these examples will print out even numbers in a specific range, print out even numbers in a specific range, and then add a certain multiple of a number that is less than 100. """
 ```python
 numbers=0
 while numbers <= 10:
@@ -38,7 +38,7 @@ for numbers in range (0,100,3):
 print("The sum of the multiples of 3, that are less than 100 are:", multiples_of_three)
 ```
 ##Conditionals
-""" This conditional is going to state which product is larger than the other"""
+""" This conditional is going to state which product is larger than the other """
 ```python 
 product_1= 25 * 32
 product_2= 17 * 49
