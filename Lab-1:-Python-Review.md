@@ -2,7 +2,7 @@
 The goal of this lab was to review important concepts in Python. 
 
 # Overview
-In this lab, we fixed non-working Python code, used markdown rather than code, formatted printing, lists, loops, conditionals, functions, and plotting. 
+In this lab, we reviewed formatted printing, lists, loops, conditionals, functions, and plotting. This lab was used to review and reinforce our understanding of Python and ensure we have a thorough understanding of Python. 
 
 ## Formatted Printing
 """" This formatted printing statement prints my list, and then my list to two decimal places """
@@ -124,4 +124,5 @@ plt.ylabel('Position (m)')
 
 plt.tight_layout()
 
-plt.show()![image](https://github.com/soph1125/Computational-Physics/assets/135039506/02f73a70-a34a-47b9-b0c1-c79240084be1)
+plt.show()
+![Python Lab 01](https://github.com/soph1125/Computational-Physics/assets/135039506/ffa45e56-550b-4af6-9208-f27a9356d152)
