@@ -21,14 +21,68 @@ number_entries=len(fib)
 print(f"The number of entries in the list is", number_entries)
 ```
 ##Loops
+""" We mainly use for and while loops; these examples will print out even numbers in a specific range, print out even numbers in a specific range, and then add a certain multiple of a number that is less than 100. 
+```python
+numbers=0
+while numbers <= 10:
+  print(numbers)
+  numbers +=2
 
+for numbers in range(0,11,2):
+  print(numbers)
+
+multiples_of_three=0
+for numbers in range (0,100,3):
+  multiples_of_three += numbers
+
+print("The sum of the multiples of 3, that are less than 100 are:", multiples_of_three)
+```
 ##Conditionals
+""" This conditional is going to state which product is larger than the other"""
+```python 
+product_1= 25 * 32
+product_2= 17 * 49
+if product_1 > product_2:
+  print(f"Product one is bigger than product two")
+elif product_1 < product_2:
+  print(f"Product two is larger than product one")
+else:
+  print(f"The products are equal")
+
+""" This next conditional is going to tell us if the two strings are equal, if they are not, then it will indicate where in the list, and why """
+x = "00000000000000000000000000000000000000000000000000"
+y = "00000000000000000000000000000000000000000000O00000"
+if x == y:
+  print(f"The strings are equal")
+else:
+  print(f"The strings are not equal")
+  differences= [(i , x[i], y[i]) for i in range(len(x)) if x[i] != y[i]]
+  print("Differences:")
+  for diff in differences:
+    print(f"At index {diff[0]}, x has '{diff[1]}' and y has '{diff[2]}'")
+```
 
 ## Functions
 ```python
 def addone(x):
      """ add one to the input number """
     return x+1 
+
+"""This next function is going to convert feet to miles and display the conversions in an array """
+def feet2miles (feet=100):
+  miles =feet/5280
+  return miles
+m = feet2miles(5280)
+print(m) 
+m = feet2miles(1)
+print(m)
+m = feet2miles(1000)
+print(m)
+import numpy as np
+myfeet = np.arange(1000,21000,1000)
+mymiles=feet2miles(myfeet)
+print("Array of values in feet:", myfeet)
+print("Equivalent array in miles:", mymiles)
 ``` 
 
 # Important Figures and Plotting
