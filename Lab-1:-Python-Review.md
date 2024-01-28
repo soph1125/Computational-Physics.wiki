@@ -86,3 +86,42 @@ print("Equivalent array in miles:", mymiles)
 ``` 
 
 # Important Figures and Plotting
+```python
+""" This plot corresponds to a kinematics equation, the three graphs shown are: acceleration vs. time, velocity vs. time, and position vs. time """ 
+import numpy as np
+import matplotlib.pyplot as plt
+
+y0 = 50
+v0 = 15
+g = 9.8
+
+time_in_air = (2 * v0) / g
+time_values = np.linspace(0, time_in_air, 1000)
+
+height = y0 + v0 * time_values - 0.5 * g * time_values**2
+velocity = v0 - g * time_values
+acceleration = np.full_like(time_values, -g)
+
+plt.figure(figsize=(10, 8))
+
+plt.subplot(3, 1, 1)
+plt.plot(time_values, acceleration)
+plt.title('Acceleration vs. Time')
+plt.xlabel('Time (seconds)')
+plt.ylabel('Acceleration (m/s²)')
+
+plt.subplot(3, 1, 2)
+plt.plot(time_values, velocity)
+plt.title('Velocity vs. Time')
+plt.xlabel('Time (seconds)')
+plt.ylabel('Velocity (m/s)')
+
+plt.subplot(3, 1, 3)
+plt.plot(time_values, height)
+plt.title('Position vs. Time')
+plt.xlabel('Time (s)')
+plt.ylabel('Position (m)')
+
+plt.tight_layout()
+
+plt.show()
