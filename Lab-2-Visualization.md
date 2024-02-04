@@ -64,6 +64,33 @@ uploaded = files.upload()
 myimage = image.imread("IMG_4803.jpeg")
 plt.imshow(myimage)
 ```
+
+#Fitting A Straight Line To Data
+In this example, we read in the data file from Rober Millikan that measured the photoelectric effect. In this example we created a plot, and determined the values of the work function and Planck's constant from the slope and intercept of our graph. 
+```python
+!wget "https://websites.umich.edu/~mejn/cp/data/millikan.txt"
+millikan_data = np.loadtxt('millikan.txt')
+#Here I just read into the data
+
+plt.figure(figsize=(6, 6))
+frequency = millikan_data[:,0]
+voltage = millikan_data[:,1]
+c = np.polyfit(frequency,voltage,1)
+xline = np.linspace(min(frequency),max(frequency),100)
+yline = np.polyval(c,xline)
+plt.scatter(frequency,voltage, label = 'Data')
+plt.plot(xline,yline, color='pink', label = 'Best-Fit Line')
+plt.xlabel('Frequency (Hz)')
+plt.ylabel('Voltage (V)')
+plt.legend()
+plt.show()
+e = 1.6*10**-19   # Charge of the electron in Coulombs
+h = c[0] * e   # Planck's constant
+work_function = c[1] * e
+print("Work Function :", work_function, "Joules")
+print("Planck's Constant(h):", h, "Joule/second")
+```
+
 ## Histograms 
 In this problem, we generated 100 random values that are drawn from a Gaussian distribution, and we plotted the values in a histogram. From here, we will calculate the average and standard deviation, and show these values on the histogram.
 ```python
