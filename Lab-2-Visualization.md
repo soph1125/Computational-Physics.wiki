@@ -65,7 +65,7 @@ myimage = image.imread("IMG_4803.jpeg")
 plt.imshow(myimage)
 ```
 
-#Fitting A Straight Line To Data
+## Fitting A Straight Line To Data
 In this example, we read in the data file from Rober Millikan that measured the photoelectric effect. In this example we created a plot, and determined the values of the work function and Planck's constant from the slope and intercept of our graph. 
 ```python
 !wget "https://websites.umich.edu/~mejn/cp/data/millikan.txt"
