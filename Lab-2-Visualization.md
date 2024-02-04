@@ -5,7 +5,7 @@ The goal of this lab was to introduce basic plotting techniques and other visual
 In this lab, we had a few function reviews, we learned how to read data from a file and then extract certain data sets from it, created two different polar plots, learned how to display an image, and created a histogram of randomized data. 
 
 ## Function using the Modulo Operator 
-""" The modulo operator (%) returns the remainder of a division. This code should print out 0 and 1. """
+The modulo operator (%) returns the remainder of a division. This code should print out 0 and 1.
 ```python
 result1 = 10%2
 print(result1)
@@ -15,8 +15,8 @@ print(result2)
 ```
 
 ## Reading In Data
-""" In order to read in data from a file we must use '!wget' in front of the website, or file name."""
-""" To see the contents of our file we use: """
+In order to read in data from a file we must use !wget in front of the website, or file name.
+To see the contents of our file we use:
 ``` python 
 !ls
 """ Now if we want to plot the temperature and magnitude of the stars we have to create two columns of data """
@@ -57,7 +57,7 @@ plt.show()
 ```
 
 ## Displaying an Image 
-""" To display an image we still have to use the '!wget' command. It is easier if the image is a pdf, or jpeg file. The code below displays a picture of my dog. """
+To display an image we still have to use the '!wget' command. It is easier if the image is a pdf, or jpeg file. The code below displays a picture of my dog.
 ```python 
 from google.colab import files
 uploaded = files.upload()
@@ -65,7 +65,7 @@ myimage = image.imread("IMG_4803.jpeg")
 plt.imshow(myimage)
 ```
 ## Histograms 
-""" In this problem, we generated 100 random values that are drawn from a Gaussian distribution, and we plotted the values in a histogram. From here, we will calculate the average and standard deviation, and show these values on the histogram. """
+In this problem, we generated 100 random values that are drawn from a Gaussian distribution, and we plotted the values in a histogram. From here, we will calculate the average and standard deviation, and show these values on the histogram.
 ```python
 # explore the function using help
 help(np.random.normal)
