@@ -1,10 +1,15 @@
-# Backgroud
-Define what an ordinary differential equation is.
-Describe what a Taylor Expansion is and why it is useful
-Describe the general form of the Euler Method and why this is useful for approximating a solution to a differential equation
+# Background
+1. Define what an ordinary differential equation is.
+- 
+2. Describe what a Taylor Expansion is and why it is useful
+- 
+3. Describe the general form of the Euler Method and why this is useful for approximating a solution to a differential equation
+-
 
-
-## Overview 
-Describe how we apply the Euler method to approximate how the number of Uranium atoms declines as a function of time.
-Note that in this particular example, we can solve the equation analytically. Nonetheless, this provides a nice way to introduce the Euler method and examine how some of our numerical choices affect the accuracy of our result.
-Describe does the time step in the Euler method affect the accuracy of your results. Include the graph that illustrates how the time step affects the accuracy of your results.
+# This Lab
+1. Describe how we apply the Euler method to approximate how the number of Uranium atoms declines as a function of time.
+- 
+2. Note that in this particular example, we can solve the equation analytically. Nonetheless, this provides a nice way to introduce the Euler method and examine how some of our numerical choices affect the accuracy of our result.
+-
+3. Describe does the time step in the Euler method affect the accuracy of your results. Include the graph that illustrates how the time step affects the accuracy of your results.
+-
