@@ -21,3 +21,17 @@ dN/dt = -N/t. N represents the number of nuclei, t is time, and t (tau) is the h
 Attached below is the graph: 
 ![image](https://github.com/soph1125/Computational-Physics/assets/135039506/ed92f433-4271-4d7f-9783-35f6d992a77b)
 
+# Lecture Air Resistance 
+1. Describe the Euler method and why it is useful
+- The Euler method models systems by using one or multiple differential equations. 
+
+2. Describe how more complicated forces can be modeled
+- The Euler method can model forces by using differential equations that incorporate the required forces. In this lecture, we used velocity, time, acceleration, and other variables; all of which were included in the differential equation and used to solve our problem. 
+
+3. Describe how the accuracy of the results varies with the timestep
+- The choice of timestep influences the accuracy of the numerical results. 
+- Smaller timesteps are more accurate but increase the amount of time needed to calculate. 
+- Larger timesteps are less accurate but decrease the amount of time needed to calculate. 
+
+4. How do you know what timestep to use?
+- The choice of timestep was chosen by considering the timescale, in this case, is was 200 seconds for the cyclist, so we wanted to use a small timestep for fast-changing systems. 
