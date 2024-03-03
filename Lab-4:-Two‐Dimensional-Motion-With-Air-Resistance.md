@@ -173,3 +173,5 @@ plt.title("Without Air Resistance",fontsize=20)
 ```
 ![image](https://github.com/soph1125/Computational-Physics/assets/135039506/c297c4d3-05e6-45de-bd01-f5d44a6c5b69)
 
+## Summary
+* The range is larger without air resistance and smaller when air resistance is applied. This aligns with expectations, because air resistance slows down projectiles, reducing its range compared to the case where only gravity is present. Additionally, the angle at which the projectile is launched influences the range, and based on our graphs, we can see that 30 degrees produces the largest range. 
