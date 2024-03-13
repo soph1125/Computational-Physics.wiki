@@ -25,27 +25,29 @@ def mycircle(x, radius=2):
 
   return y_values
 ```
-To calculate the area under the half circle using integration, we set up an array of x values with -2 <= x <= 2, with 100 divisions between -2 and 2. 
+* To calculate the area under the half circle using integration, we set up an array of x values with -2 <= x <= 2, with 100 divisions between -2 and 2.  
 ``` python
 x_values = np.linspace(-2, 2, 100)
 y_values = mycircle(x_values)
-
-x_values[1] - x_values[0]
-```
-To determine the accuracy of the integral, we compared the answer we received with the accepted value of the integral, and then calculated the percent error. 
-``` python
-area = trap(x_values, y_values)
-
+"""To determine the accuracy of the integral, we compared the answer we received with the accepted value of the integral, and then calculated the percent error.
+area = trap(x_values, y_values)"""
 print(f"Area under the half circle: {area:.5f}")
 ```
-The impact of the spacing in the x array can be changed by diving the region into 1000 steps rather than 100. 
-``` python 
+* We repeated the above calculations but divided the region into 1000 steps: 
+
+``` python
 x_values = np.linspace(-2, 2, 1000)
 y_values = mycircle(x_values)
 
 area = trap(x_values, y_values)
 print(f"Area under the half circle: {area:.5f}")
+
+known_area = np.pi * 2 ** 2 /2 
+percent_error = np.abs(known_area - area) / known_area * 100
+print(f"Percent error: {percent_error: .2f}%")
 ```
+* The accuracy of our integral gets more accurate as we increase the step size, with 1000 steps we have 0.0% error, rather than the 0.11% error we reciveved with 100 steps. 
+
 ## Part 3: Integral of the Gaussian Distribution
 * In this section we used the gaussian function/normal distribution that takes in x, mean, and sigma, calculates f(x), and then returns f(x). 
 To do so: 
@@ -101,7 +103,6 @@ area_3sigma = trap(x_values_gaussian_3sigma, y_values_gaussian_3sigma)
 
 print(f"Area under the Gaussian between -3sigma and 3sigma: {area_3sigma:.5f}")
 
-
 known3=0.272+0.682+0.042
 percent_error3 = np.absolute(known3 - area_3sigma) / (known3) * 100
 print(f"Percent error from -3sigma to 3sigma is : {percent_error3:.2f}")
@@ -136,36 +137,35 @@ print(f"Expected answer for the gauss is : {area_1sigma:.5f}")
 ```
 ## Part 5: Calculating Area Using Monte Carlo
 * In this section we wrote the function mcintegrate that will calculate the area of a half circle using the Monte Carlo method. 
-* Our function has an optional input argument, visualize, with a default value of false, but when visualize=true, the function creates a plot that shows:
-> The function being integrated with a solid black line
-> The points that fall below the function as blue circles
-> The points that fall above the function as red circles 
-> A title that displays the area 
+* Our function has an optional input argument, visualize, with a default value of false, but when visualize=true, the function creates a plot that shows: the function being integrated with a solid black line, the points that fall below the function as blue circles, the points that fall above the function as red circles, a title that displays the area. 
 The following code snippets demonstrate how we used the Monte Carlo method and the visualization it provides. 
 
 ``` python
 def mcintegrate(function, x_range, y_range, visualize=False):
-    x_random = np.random.uniform(low=-2, high=2, size=10000)
-    y_random = np.random.uniform(low=0, high=2, size=10000)
+  number_of_points = 10000
+  x_random = np.random.uniform(low=-2, high=2, size=number_of_points)
+  y_random = np.random.uniform(low=0, high=2, size=number_of_points)
 
-    func_values = function(x_random)
+  func_values = function(x_random)
 
-    if visualize:
-      plt.plot(x_random, y_random, 'o', color='red', markersize=3, label='Random Points')
-      plt.plot(x_random[func_values >= y_random], y_random[func_values >= y_random], 'o', color='blue', markersize=3,label='Points Below Curve')
-      x_curve = np.linspace(x_range[0], x_range[1], 1000)
-      plt.plot(x_curve, function(x_curve), color='black', linewidth=2, label='Function')
-      plt.title(f'Monte Carlo Integration and Its Estimated Area: {area:.5f}')
-      plt.xlabel('x')
-      plt.ylabel('y')
-      plt.legend()
-      plt.show()
+  if visualize:
+    plt.plot(x_random, y_random, 'o', color='red', markersize=3, label='Random Points')
+    plt.plot(x_random[func_values >= y_random], y_random[func_values >= y_random], 'o', color='blue', markersize=3,label='Points Below Curve')
+    x_curve = np.linspace(x_range[0], x_range[1], 1000)
+    plt.plot(x_curve, function(x_curve), color='black', linewidth=3, label='Function')
+    plt.title(f'Monte Carlo Integration and Its Estimated Area: {area:.5f}')
+    plt.xlabel('x')
+    plt.ylabel('y')
+    plt.legend()
+    plt.show()
 
-    return area
+
+  return area
+
 # your code to calculate the area of a half circle using monte carlo
-x_values_halfcirc = np.linspace(-2, 2, 100)
-y_values_halfcirc = mycircle(x_values_halfcirc)
-area_mc = mcintegrate(mycircle, [-2, 2], [0, 2], visualize=True)
+x_range_values_halfcirc = [-2,2]
+y_range_values_halfcirc = [0,2]
+area_mc = mcintegrate(mycircle, x_range_values_halfcirc, y_range_values_halfcirc,  visualize=True)
 print(f"The Monte Carlo estimates the area for the half circle to be: {area_mc:.5f}")
 ```
 ![image](https://github.com/soph1125/Computational-Physics/assets/135039506/ac17937a-8655-406c-9690-0030eff63079)
