@@ -29,12 +29,14 @@ def mycircle(x, radius=2):
 ``` python
 x_values = np.linspace(-2, 2, 100)
 y_values = mycircle(x_values)
-"""To determine the accuracy of the integral, we compared the answer we received with the accepted value of the integral, and then calculated the percent error.
-area = trap(x_values, y_values)"""
+```
+To determine the accuracy of the integral, we compared the answer we received with the accepted value of the integral, and then calculated the percent error.
+```python
+area = trap(x_values, y_values)
 print(f"Area under the half circle: {area:.5f}")
 ```
-* We repeated the above calculations but divided the region into 1000 steps: 
 
+* We repeated the above calculations but divided the region into 1000 steps: 
 ``` python
 x_values = np.linspace(-2, 2, 1000)
 y_values = mycircle(x_values)
