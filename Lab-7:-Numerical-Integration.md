@@ -1,8 +1,8 @@
 # Overview
-* In this lab, we wrote code to implement the trapezoid method of integration. We used the function we created to calculate several different physical situations, and then we compared our function with python's built-in numerical integrators. 
+* In this lab, we wrote code to explore the implementation of numerical integration. We focused on the trapezoidal method of integration throughout this lab. The goal of this lab was to write code that was going to compute the integral of several scenarios and physical situations; then we compared our function with Python's built-in numerical integrators. 
 
 ## Part 1: Write a Function to Implement the Trapezoid Integration Method
-* This function was going to take in an array of y values, an array of x values, spanning from xmin to xmax, and it is going to integrate using the trapezoid method. 
+* We started this lab by writing a function named "trap" to perform an integration using the trapezoid method. This function will take in arrays of both x and y values, and it then returned the integral of the function. 
 ``` python 
 def trap(x_vals,y_vals):
   area = 0
@@ -16,8 +16,8 @@ def trap(x_vals,y_vals):
 This function returns the integral of f(x) between xmin and xmax. 
 
 ## Part 2: Calculate the Area Under the Half Circle
-* The general equation for a circle is 𝑟2=𝑥2+𝑦2, and for a circle of r=2, we can solve for the y coordinate and get: 𝑓(𝑥)=y= sqrt(2^2-x^2).
-In this section we wrote a function that returns the y values fo the circle, and we set the default radius to equal 2. 
+* The general equation for a circle is 𝑟^2=𝑥^2+𝑦^2, and for a circle of radius=2, we can solve for the y coordinate and get: 𝑓(𝑥)=y=sqrt(2^2-x^2). 
+In this section we wrote a function "mycircle" that will take in an x value, and has the radius default set equal to 2. This function will then return the y value of the circle. 
 ``` python
 def mycircle(x, radius=2):
 
@@ -25,7 +25,9 @@ def mycircle(x, radius=2):
 
   return y_values
 ```
-* To calculate the area under the half circle using integration, we set up an array of x values with -2 <= x <= 2, with 100 divisions between -2 and 2.  
+* The calculations in this section are important because we want to calculate the y values that will be returned by the "mycirlce" function previously created. From here, we wanted to calculate the area under the circle using the "trap" function. 
+
+These next lines of code set up and array with 100 divisionsfrom -2 <= x<= 2.  
 ``` python
 x_values = np.linspace(-2, 2, 100)
 y_values = mycircle(x_values)
@@ -36,7 +38,7 @@ area = trap(x_values, y_values)
 print(f"Area under the half circle: {area:.5f}")
 ```
 
-* We repeated the above calculations but divided the region into 1000 steps: 
+* We repeated the above calculations but divided the region into 1000 steps, and then calculated the percent error that occurs when we use the function vs a regular calculation. This value was rounded to 5 decimal places. 
 ``` python
 x_values = np.linspace(-2, 2, 1000)
 y_values = mycircle(x_values)
@@ -61,7 +63,7 @@ def mygauss(x, mean, sigma):
 
     return gauss_function
 ``` 
-From here we chose to integrate the gaussian between -sigma and sigma, compare our results with the expected answer, and calculate the percent error. 
+From here we chose to integrate the Gaussian between -sigma and sigma. After receiving this value, we wanted to find a way to compare our results with the expected answer and then calculate the percent error. 
 ```python
 mean_value = 0
 sigma_value = 1
@@ -109,9 +111,12 @@ known3=0.272+0.682+0.042
 percent_error3 = np.absolute(known3 - area_3sigma) / (known3) * 100
 print(f"Percent error from -3sigma to 3sigma is : {percent_error3:.2f}")
 ```
+* All of the known1, known2, and known3 values were taken from the website: https://en.wikipedia.org/wiki/Normal_distribution
+
 ## Part 4: Using Python Built-In Functions 
-* IN this section we revisited part 1 and then used Python's built-in functions to complete the integration. 
-* To perform this integration, we used the scipy.integrate.trapezoid function. 
+* In this section we revisited part 1 and 3 and integrated one of Python's functions named scipy. This built in function was going to perform the integration. 
+The following code demonstrates how to use scipy.integrate.
+This will return the scipy.integration value, and the actual value. 
 ```python
 # import scipy.integrate.trapezoid
 from scipy.integrate import trapezoid
@@ -138,8 +143,10 @@ print(f"area = {area:.5f}")
 print(f"Expected answer for the gauss is : {area_1sigma:.5f}")
 ```
 ## Part 5: Calculating Area Using Monte Carlo
-* In this section we wrote the function mcintegrate that will calculate the area of a half circle using the Monte Carlo method. 
-* Our function has an optional input argument, visualize, with a default value of false, but when visualize=true, the function creates a plot that shows: the function being integrated with a solid black line, the points that fall below the function as blue circles, the points that fall above the function as red circles, a title that displays the area. 
+* In this section we wrote the function "mcintegrate" that will calculate the area of a half circle using the Monte Carlo method.
+* We started by writing a pseudo code that was going to help us write the code that was later used in the lab.  
+* Our function "mcintegrate" takes in values: function, x_range,y_range, and it has an optional input argument, visualize, with a default value of false. The reason we change the visualization to True is to create a plot that shows our function being integrated (a solid black line represents this).
+
 The following code snippets demonstrate how we used the Monte Carlo method and the visualization it provides. 
 
 ``` python
@@ -172,3 +179,4 @@ print(f"The Monte Carlo estimates the area for the half circle to be: {area_mc:.
 ```
 ![image](https://github.com/soph1125/Computational-Physics/assets/135039506/ac17937a-8655-406c-9690-0030eff63079)
 
+* This visualization is important because we set the optional argument visualize=True. It now displays the function being integrated, dots above the line as red circles, and dots below as blue circles. Our graph now reports the area below the function. 
