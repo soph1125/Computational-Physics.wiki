@@ -10,7 +10,7 @@
 * In part 1, we needed to create a graph of 3 different cosine functions; the general form of the cosine function is y(t) = Acos(𝜔𝑡+𝜙).
 * The code below shows all three curves with different amplitude, angular frequencies, phase shifts, and the sum of all three cosine functions. 
 
-''' python
+``` python
 # use linspace to set up time array called t
 t = np.linspace(0,4,100)
 # set up the three cosine curves
@@ -30,7 +30,7 @@ plt.ylabel('Amplitude')
 plt.grid()
 plt.legend()
 plt.show()
-''' 
+```
 
 * This code creates the plot:
 ![image](https://github.com/soph1125/Computational-Physics/assets/135039506/15b5b7f4-4682-4a41-9b18-6cbdcbe27593)
@@ -39,7 +39,8 @@ plt.show()
 ## Part 2: Compute the Fourier Transform of Your Summed Wave
 * In this section, we used the FFT function from numpy in order to compute the Fourier transform of the sum of all three cosine waves that were just graphed. 
 * To do so, we used code: 
-''' python 
+
+``` python 
 from numpy.fft import fft
 # get the FFT of the summed wave
 # save the output into the variable Y
@@ -67,7 +68,7 @@ plt.xlabel('Frequency')
 plt.ylabel('Power')
 plt.legend()
 plt.show()
-''' 
+``` 
 * This creates the graph: 
 ![image](https://github.com/soph1125/Computational-Physics/assets/135039506/8cd27dca-5ef8-48d2-b30b-6c094b17d4fe)
 
@@ -86,21 +87,21 @@ plt.show()
 
 * Here we are reading in the file, and saving the month as month, and the number of sunspots as nspots. This is so it is easier to graph the data from the file. 
 
-''' python
+``` python
 !wget http://www-personal.umich.edu/~mejn/cp/data/sunspots.txt
 data = np.loadtxt("sunspots.txt", dtype = float)
 month = data[:,0]
 nspots = data[:,1]
-'''
+```
 
 * Here is the code to create the graph:
-''' python 
+``` python 
 plt.plot(month, nspots, color = 'magenta')
 plt.xlabel('Month')
 plt.ylabel('Number of Sunspots')
 plt.grid()
 plt.show()
-''' 
+``` 
 ![image](https://github.com/soph1125/Computational-Physics/assets/135039506/e4263f47-97b1-440f-9476-7fd49b40c716)
 
 * This graph shows the months vs. number of sunspots 
