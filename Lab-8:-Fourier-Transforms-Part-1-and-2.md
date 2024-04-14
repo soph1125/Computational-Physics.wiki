@@ -234,3 +234,163 @@ plt.show()
 
 2. Both instruments are playing the same musical note. From your Fourier transform results, calculate what note they were playing. (Hint: the musical note middle C has a frequency of 261 Hz.
 * Based on the Fourier transform, the note that the piano and trumpet are playing is middle C. 
+
+# Part 2 
+## The Inverse Fourier Transform 
+* In this section, we are going to take the FFT, and then the ifft of the summed cosine wave that is in part 1. To do so we need to use the code:
+``` python 
+Y = fft(sumwave)
+ynew = ifft(Y)
+```
+* We are going to plot both waves (ynew and sumwave) and then compare them. Ynew is the inverse fft, and the original wave is the sum of all three cosine waves. The code we need to do so:
+``` python 
+Y = fft(sumwave)
+ynew = ifft(Y)
+
+plt.plot(t,sumwave, label = 'Original', linestyle = '-')
+plt.plot(t,ynew, 'ko' , label = 'Recreated' )
+plt.xlabel('Time (seconds)')
+plt.ylabel('Amplitude')
+plt.legend()
+plt.grid()
+plt.show()
+``` 
+* This creates a graph that shows both waves:
+![image](https://github.com/soph1125/Computational-Physics/assets/135039506/a5d2ee1b-8446-49c8-a897-76ac2d8f4279)
+
+## Filter Out Noise From An Audio Signal 
+* In this section we need to make a function that is going to take the input wave, and then return the clean function. To start we create a sine or cosine wave, with frequency 1 Hz, and then two additional cosine functions with frequencies 10 and 15 times greater and a amplitude that is 10 and 15 times lower. 
+* Our input signal can be described as:
+``` python 
+t = np.linspace(0,10,1000)
+input_signal = np.cos(2* np.pi * t ) + 0.1 * np.cos(20 * np.pi * t ) + 0.15 * np.cos(30 * np.pi * t )
+
+# plot the input signal
+plt.plot(t,input_signal)
+plt.xlabel('Time')
+plt.xlim(0,4)
+plt.ylabel('Amplitude')
+plt.ylim(-1,1)
+plt.title('Input Signal')
+plt.grid()
+``` 
+* This creates the plot of the input signal:
+![image](https://github.com/soph1125/Computational-Physics/assets/135039506/1a982582-f21f-4b47-b496-7c8e7eceeb33)
+
+* The code that is going to clean the signal, take the FFT, and then the ifft of the filtered wave is: 
+``` python
+def filter_noise(y,fmax=10):
+  # take the fft
+  Y = np.fft.rfft(y)
+  n= len(t)
+
+  TMAX = (t[1] - t[0]) * (n-1)
+  df = 1/TMAX
+  frequency = np.arange(int(n/2+1))* df
+  # filter noise - any frequencies above fmax
+  Yfiltered = Y.copy()
+  Yfiltered[frequency >= fmax] = 0
+
+
+   # take the ifft of the filtered wave
+  yfiltered = np.fft.irfft(Yfiltered)
+  # return results
+  return yfiltered
+
+plt.plot(t, input_signal, label='Original Signal')
+plt.plot(t, filter_noise(input_signal), label='Cleaned Signal')
+plt.xlabel('Time (seconds)')
+plt.ylabel('Amplitude')
+plt.title('Fournier Components of Original vs Cleaned Signal')
+plt.xlim(0,4)
+plt.ylim(-1,1)
+plt.legend()
+plt.grid()
+plt.show()
+``` 
+* The plot created is the Fourier Components of the Original sumwave we created and the cleaned signal. 
+![image](https://github.com/soph1125/Computational-Physics/assets/135039506/23aa166c-86fc-4877-ab43-ee5868e61d30)
+
+
+## Read In Wave File and Analyze It 
+* In this final section, we are going to explore 4 instruments that are playing the not C4, and then compare them. 
+* The files are downloaded and read in by: 
+``` python 
+from IPython.display import Audio,display
+url_trumpet='https://www.ee.columbia.edu/~dpwe/sounds/instruments/trumpet-C4.wav'
+url_violin='https://www.ee.columbia.edu/~dpwe/sounds/instruments/violin-C4.wav'
+url_flute='https://www.ee.columbia.edu/~dpwe/sounds/instruments/flute-C4.wav'
+url_piano='https://www.ee.columbia.edu/~dpwe/sounds/instruments/piano-C4.wav'
+
+Audio(url=url_trumpet)
+Audio(url=url_violin)
+Audio(url=url_flute)
+Audio(url=url_piano)
+
+!wget https://www.ee.columbia.edu/~dpwe/sounds/instruments/piano-C4.wav -O pianoC4.wav
+!wget https://www.ee.columbia.edu/~dpwe/sounds/instruments/trumpet-C4.wav -O trumpetC4.wav
+!wget https://www.ee.columbia.edu/~dpwe/sounds/instruments/violin-C4.wav -O violinC4.wav
+!wget https://www.ee.columbia.edu/~dpwe/sounds/instruments/flute-C4.wav -O fluteC4.wav
+```
+* After reading in all of the instruments, and playing their sounds, we need to create a plot that compares all 4 of the audio files, and the FFT of each instrument. The following code creates the graph:
+``` python 
+plt.figure(figsize=(10, 10))
+
+# The first 4 graphs on the left side, are the time vs the signal for each instrument.
+
+plt.subplot(4, 2, 1)
+plt.plot(time_piano, signal_piano)
+plt.title('Piano Signal')
+plt.xlabel('Time (seconds)')
+plt.ylabel('Amplitude')
+
+plt.subplot(4, 2, 3)
+plt.plot(time_trumpet, signal_trumpet)
+plt.title('Trumpet Signal')
+plt.xlabel('Time (seconds)')
+plt.ylabel('Amplitude')
+
+plt.subplot(4, 2, 5)
+plt.plot(time_violin, signal_violin)
+plt.title('Violin Signal')
+plt.xlabel('Time (seconds)')
+plt.ylabel('Amplitude')
+
+plt.subplot(4, 2, 7)
+plt.plot(time_flute, signal_flute)
+plt.title('Flute Signal')
+plt.xlabel('Time (seconds)')
+plt.ylabel('Amplitude')
+
+# The plots on the right hand side are going to be the fft of each instrument
+plt.subplot(4, 2, 2)
+plt.plot(frequency_piano[:len(fft_piano)//2], np.abs(fft_piano[:len(fft_piano)//2]))
+plt.title('Piano FFT Spectrum')
+plt.xlabel('Frequency (Hz)')
+plt.ylabel('Amplitude')
+
+plt.subplot(4, 2, 4)
+plt.plot(frequency_trumpet[:len(fft_trumpet)//2], np.abs(fft_trumpet[:len(fft_trumpet)//2]))
+plt.title('Trumpet FFT Spectrum')
+plt.xlabel('Frequency (Hz)')
+plt.ylabel('Amplitude')
+
+plt.subplot(4, 2, 6)
+plt.plot(frequency_violin[:len(fft_violin)//2], np.abs(fft_violin[:len(fft_violin)//2]))
+plt.title('Violin FFT Spectrum')
+plt.xlabel('Frequency (Hz)')
+plt.ylabel('Amplitude')
+
+plt.subplot(4, 2, 8)
+plt.plot(frequency_flute[:len(fft_flute)//2], np.abs(fft_flute[:len(fft_flute)//2]))
+plt.title('Flute FFT Spectrum')
+plt.xlabel('Frequency (Hz)')
+plt.ylabel('Amplitude')
+
+plt.tight_layout()
+plt.show()
+``` 
+![image](https://github.com/soph1125/Computational-Physics/assets/135039506/3234b1c4-3bee-4502-9340-fad39761324d)
+
+
+
