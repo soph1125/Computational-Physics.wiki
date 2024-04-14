@@ -106,4 +106,131 @@ plt.show()
 
 * This graph shows the months vs. number of sunspots 
 * From here we need to analyze the number of sunspots but now we are going to use the Fourier Transform. 
-* The following code is going to create a graph that uses fft function to compare the period of the signal, to the power of the signal. 
+* The following code is going to create a graph that uses fft function to compare the period of the signal, to the power of the signal:
+
+``` python 
+Y_sunspots = fft(nspots)
+
+power_sunspots= np.abs(Y_sunspots[1:int(n/2)]) / (n/2 + 1)
+
+# convert the frequency to period: period = 1/frequency
+period = 1/frequency
+# plot the power versus period, rather than versus frequency
+plt.plot(period[0:-1],power_sunspots)
+plt.xlabel('Period')
+plt.ylabel('Power')
+plt.title('Power vs. Period')
+plt.grid()
+plt.show()
+
+```
+* This creates a graph that shows the dominant periods of the sunspots; results are plotted as power versus period.
+![image](https://github.com/soph1125/Computational-Physics/assets/135039506/8968bd8c-b8fc-436f-b0d2-a12e7f138e07)
+
+## Part 4: Build A Square Wave From Cosine Functions 
+* In this section, we continued to explore the Fourier series concept by attempting to approximate a square wave using a series of sine functions. This example showed how even non-trigonometric functions/shapes can be represented as sums of sine and cosine waves.
+* The following code shows how to create a square wave: 
+``` python 
+T = 1# Period is 1 sec
+a0 = 1 # no DC offset
+w0 = 2*np.pi/T
+
+sum_wave_square = np.zeros_like(t)
+# try adding 50 sine functions together
+
+for i in range(50):
+  k = 2 * i + 1
+  amplitude = 4 / (k*np.pi)
+  frequency = k * w0
+  sum_wave_square += amplitude * np.sin(frequency * t )
+  # compute a new sine function
+
+  # plot the sine versus time
+
+  # add the new function to the sum
+plt.plot(t, sum_wave_square)
+plt.xlabel('Time')
+plt.ylabel('Amplitude')
+plt.grid(True)
+plt.show()
+```
+* This creates the square wave: 
+![image](https://github.com/soph1125/Computational-Physics/assets/135039506/3f352191-50dc-4f88-89f5-6d69224086b0)
+
+## Part 5: Analyzing Sound of Musical Instruments
+* Using the wget command again, we download two sound files that represent the same notes played on a trumpet and piano. We are going to plot both of these waveforms using the following code:
+``` python 
+# wget files
+!wget http://www-personal.umich.edu/~mejn/cp/data/piano.txt
+!wget http://www-personal.umich.edu/~mejn/cp/data/trumpet.txt
+# load files
+piano_data = np.loadtxt("piano.txt", dtype = float )
+trumpet_data = np.loadtxt("trumpet.txt" , dtype = float)
+# This is how we plot the waves:
+plt.subplot(2,1,1)
+plt.plot(piano_data)
+plt.title('Piano Wave')
+plt.xlabel('Time')
+plt.ylabel('Amplitude')
+
+plt.subplot(2,1,2)
+plt.plot(trumpet_data)
+plt.title('Trumpet Wave')
+plt.xlabel('Time')
+plt.ylabel('Amplitude')
+
+plt.tight_layout()
+plt.show()
+```
+* The graph produced compares time vs amplitude of the two instruments. 
+![image](https://github.com/soph1125/Computational-Physics/assets/135039506/a195f448-e413-475a-bbbe-1b086d5ee6bd)
+
+* Now we use this data and feeds this through the FFT function in order to calculate the frequency array of each instrument. 
+
+``` python 
+# compute the Fourier transform
+fftpiano = fft(piano_data)
+ffttrumpet = fft(trumpet_data)
+
+# convert the output from fft to a frequency spectrum
+n = len(piano_data)
+power = abs(fftpiano)
+TMAX = (len(piano_data)) / 44100
+ft = 1/TMAX
+freq = np.arange(int(n/2)) * df
+
+n = len(trumpet_data)
+power = abs(ffttrumpet)
+TMAX = (len(trumpet_data)) / 44100
+ft = 1/TMAX
+freq = np.arange(int(n/2)) * df
+
+# plot power vs frequency
+
+plt.subplot(2,1,1)
+plt.plot(freq, np.abs(fftpiano[0:n//2]), label = '')
+plt.xlabel('Frequency')
+plt.ylabel('Power')
+plt.xlim(0,5000)
+plt.title('Piano')
+plt.grid()
+
+plt.subplot(2,1,2)
+plt.plot(freq, np.abs(ffttrumpet[0:n//2]), label = '')
+plt.xlabel('Frequency')
+plt.ylabel('Power')
+plt.xlim(0,5000)
+plt.title('Trumpet')
+plt.tight_layout()
+plt.grid()
+plt.show()
+``` 
+* This code creates a plot that shows the frequency of the instrument vs. the power. The spikes in the graph are where there is the highest amplitude of the instrument. 
+![image](https://github.com/soph1125/Computational-Physics/assets/135039506/1d6b8569-c30d-4f26-97d7-a9870820b867)
+
+**Questions**
+1. Discuss what one can conclude about the sound of the trumpet and piano based on their frequency spectra.
+* The sound of the trumpet and piano reveal differences in their harmonic spectrum. The piano has a lower harmonic spectrum, while the trumpet has a higher and more rigid spectrum. 
+
+2. Both instruments are playing the same musical note. From your Fourier transform results, calculate what note they were playing. (Hint: the musical note middle C has a frequency of 261 Hz.
+* Based on the Fourier transform, the note that the piano and trumpet are playing is middle C. 
